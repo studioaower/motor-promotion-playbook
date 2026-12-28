@@ -1,0 +1,3 @@
+.dist_gh_pages/
+__pycache__/
+*.pyc
