@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>两大实战案例（8 机 & 双机 1P1D） · MindIE-Motor 推广大白话手册</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.8/latin-400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.8/latin-600.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.8/latin-700.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.1.0/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.1.0/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.1.0/700.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.8/latin-400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.8/latin-600.css" />
+<script>
+(function(){try{var t=localStorage.getItem('motor-playbook-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+</script>
+<style>
+:root {
+  /* Authentic Claude / Anthropic Warm Cream & Terracotta Palette */
+  --bg: #FAF9F5;
+  --surface: #F2EFE9;
+  --surface-2: #EAE5DC;
+  --card-bg: #FFFFFF;
+  --sidebar-bg: #FAF9F5;
+
+  --log-bg: #1B1A18;
+  --log-bar: #252320;
+  --log-ink: #EDEAE2;
+
+  --ink: #191918;
+  --ink-2: #3D3C38;
+  --muted: #6B6860;
+  --subtle: #8C887E;
+
+  --border: #E6E2D8;
+  --border-soft: #EFECE4;
+  --border-strong: #D5CFC2;
+
+  /* Signature Claude Terracotta Accent */
+  --accent: #C96442;
+  --accent-deep: #AE5233;
+  --accent-soft: #F9EAE4;
+  --accent-soft-2: rgba(201, 100, 66, 0.08);
+  --accent-border: #EBC4B5;
+
+  /* Harmonized Warm Editorial Semantic Surfaces */
+  --teal: #246A49;     --teal-bg: #EEF7F2;    --teal-bd: #BFE0CE;
+  --amber: #9E5B13;    --amber-bg: #FCF4E6;   --amber-bd: #F0D6A8;
+  --purple: #6A4C93;   --purple-bg: #F5F1FA;  --purple-bd: #DFD2F2;
+  --red: #B8372F;      --red-bg: #FDF1F0;     --red-bd: #F5C7C3;
+  --green: #246A49;    --green-bg: #EEF7F2;   --green-bd: #BFE0CE;
+  --blue: #255899;     --blue-bg: #EEF4FC;    --blue-bd: #C4D9F4;
+  --gray: #6B6860;
+
+  --code-bg: #EFECE4;
+  --code-ink: #2A2825;
+
+  --shadow-xs: 0 1px 2px rgba(25, 25, 24, 0.04);
+  --shadow-sm: 0 2px 8px rgba(25, 25, 24, 0.05), 0 1px 2px rgba(25, 25, 24, 0.03);
+  --shadow-md: 0 8px 24px rgba(201, 100, 66, 0.10), 0 2px 6px rgba(25, 25, 24, 0.05);
+
+  --sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sidebar-w: 274px;
+  --toc-w: 224px;
+  --header-h: 64px;
+}
+
+html[data-theme="dark"] {
+  --bg: #21201D;
+  --surface: #2B2A26;
+  --surface-2: #34322E;
+  --card-bg: #282723;
+  --sidebar-bg: #21201D;
+
+  --log-bg: #161513;
+  --log-bar: #1F1E1B;
+  --log-ink: #EDEAE2;
+
+  --ink: #F2EFE9;
+  --ink-2: #D4CFC5;
+  --muted: #9F9A90;
+  --subtle: #7D786F;
+
+  --border: #36342F;
+  --border-soft: #2E2C28;
+  --border-strong: #4A4740;
+
+  --accent: #DF8161;
+  --accent-deep: #EA987B;
+  --accent-soft: rgba(217, 119, 87, 0.16);
+  --accent-soft-2: rgba(217, 119, 87, 0.11);
+  --accent-border: rgba(217, 119, 87, 0.36);
+
+  --teal: #7CD4A0;     --teal-bg: rgba(36, 106, 73, 0.20);    --teal-bd: rgba(124, 212, 160, 0.32);
+  --amber: #EBB564;    --amber-bg: rgba(158, 91, 19, 0.22);   --amber-bd: rgba(235, 181, 100, 0.34);
+  --purple: #BAA4E0;   --purple-bg: rgba(106, 76, 147, 0.24); --purple-bd: rgba(186, 164, 224, 0.34);
+  --red: #F28B82;      --red-bg: rgba(184, 55, 47, 0.22);     --red-bd: rgba(242, 139, 130, 0.34);
+  --green: #7CD4A0;    --green-bg: rgba(36, 106, 73, 0.20);   --green-bd: rgba(124, 212, 160, 0.32);
+  --blue: #89B8F8;     --blue-bg: rgba(37, 88, 153, 0.26);    --blue-bd: rgba(137, 184, 248, 0.34);
+
+  --code-bg: #34322E;
+  --code-ink: #EDEAE2;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.38);
+}
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: rgba(120, 131, 155, 0.35) transparent; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(120, 131, 155, 0.35); border-radius: 9999px; }
+
+html {
+  scroll-behavior: smooth; font-size: 15.5px; font-synthesis: none;
+  -webkit-text-size-adjust: 100%; max-width: 100%; overflow-x: clip;
+}
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-weight: 400; line-height: 1.78;
+  max-width: 100%; overflow-x: clip;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+a { color: var(--accent); text-decoration: none; transition: color 0.12s ease; }
+a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+code {
+  font-family: var(--mono); font-size: 0.85em;
+  background: var(--code-bg); color: var(--code-ink);
+  padding: 2px 6px; border-radius: 6px;
+}
+
+/* Header */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 90;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1640px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 20px;
+}
+.header-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-weight: 700; font-size: 16px; color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.brand:hover { text-decoration: none; color: var(--ink); }
+.brand-atom { width: 28px; height: 28px; color: var(--accent); flex-shrink: 0; }
+.brand-ver {
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  padding: 2px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+}
+
+.search-trigger {
+  flex: 1; max-width: 390px; min-width: 130px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  height: 38px; padding: 0 10px 0 14px;
+  background: var(--surface-2); color: var(--muted);
+  border: 1px solid transparent; border-radius: 9999px;
+  font-family: var(--sans); font-size: 13.5px; cursor: pointer;
+}
+.search-trigger:hover { border-color: var(--border-strong); }
+.st-left { display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
+.st-text { overflow: hidden; text-overflow: ellipsis; }
+.st-keys { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.kbd {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  color: var(--muted); background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1px 6px; line-height: 1.5;
+}
+
+.header-right { display: flex; align-items: center; gap: 3px; font-size: 13.5px; flex-shrink: 0; }
+.header-right a.nav-pill {
+  color: var(--ink-2); font-weight: 500; padding: 6px 12px; border-radius: 9999px; white-space: nowrap;
+}
+.header-right a.nav-pill:hover { background: var(--surface); color: var(--ink); text-decoration: none; }
+.header-right a.nav-pill.is-current { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 9999px; border: none; background: transparent;
+  color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface); color: var(--ink); text-decoration: none; }
+.menu-btn {
+  display: none; width: 38px; height: 38px; padding: 0; border: none; background: transparent;
+  color: var(--ink); border-radius: 9999px; cursor: pointer; align-items: center; justify-content: center;
+}
+.sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,0.45); backdrop-filter: blur(2px); }
+.sidebar-backdrop.open { display: block; }
+
+/* 3-Column Layout */
+.layout {
+  max-width: 1640px; margin: 0 auto; padding-top: var(--header-h); min-height: 100vh;
+  display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w); align-items: start;
+}
+.sidebar {
+  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h));
+  background: var(--sidebar-bg); overflow-y: auto; padding: 20px 12px 48px 0;
+}
+.nav-group { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.nav-group:last-child { border-bottom: none; }
+.nav-group-title {
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.04em; padding: 4px 12px 7px 20px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 14px 9px 20px; border-radius: 0 14px 14px 0;
+  font-size: 13.8px; color: var(--ink-2); font-weight: 500; line-height: 1.4; margin-bottom: 2px;
+}
+.nav-num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--subtle); width: 20px; flex-shrink: 0; }
+.nav-item:hover { background: var(--surface); color: var(--ink); text-decoration: none; }
+.nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.nav-item.active .nav-num { color: var(--accent); }
+
+.sidebar-legend {
+  margin: 14px 10px 0 18px; padding: 12px 14px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 12px; color: var(--muted); line-height: 1.75;
+}
+.sidebar-legend strong { display: block; color: var(--ink); margin-bottom: 5px; font-size: 12.2px; }
+
+.main-wrap { min-width: 0; width: 100%; background: var(--bg); }
+.article {
+  width: 100%; max-width: 860px; margin: 0 auto;
+  padding: 34px 40px calc(92px + env(safe-area-inset-bottom, 0px));
+}
+.article > * { max-width: 100%; }
+
+.mobile-toc { display: none; margin: 0 0 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.mobile-toc > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.mobile-toc > summary::-webkit-details-marker { display: none; }
+.mobile-toc > summary::after { content: "展开 ⌄"; font-size: 12.5px; color: var(--accent); }
+.mobile-toc[open] > summary::after { content: "收起 ⌃"; }
+.mobile-toc ul { list-style: none; margin: 0; padding: 6px 10px 10px; }
+.mobile-toc li a { display: block; padding: 7px 10px; border-radius: 10px; font-size: 13.5px; color: var(--ink-2); }
+
+.toc {
+  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h));
+  padding: 34px 0 40px 12px; overflow-y: auto; font-size: 12.8px;
+}
+.toc-title { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 12px 8px; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list a { display: block; padding: 6px 12px; border-radius: 10px 0 0 10px; color: var(--muted); line-height: 1.42; font-weight: 500; }
+.toc-list a:hover { color: var(--ink); background: var(--surface); text-decoration: none; }
+.toc-list a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+/* Typography */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 8px;
+}
+.article h1 { margin: 0 0 14px; font-size: clamp(25px, 3vw, 34px); font-weight: 700; line-height: 1.28; letter-spacing: -0.02em; color: var(--ink); }
+.lead { font-size: 16px; line-height: 1.78; color: var(--ink-2); margin: 0 0 22px; }
+.article h2 { margin: 42px 0 16px; font-size: clamp(19px, 2vw, 23px); font-weight: 700; color: var(--ink); line-height: 1.34; scroll-margin-top: 84px; }
+.article h3 { margin: 24px 0 10px; font-size: 16.5px; font-weight: 700; color: var(--ink); scroll-margin-top: 84px; }
+.article p { margin: 0 0 14px; color: var(--ink-2); }
+.article ul, .article ol { margin: 0 0 16px; padding-left: 22px; color: var(--ink-2); }
+.article li { margin-bottom: 7px; }
+strong { font-weight: 700; color: var(--ink); }
+
+/* STRICT TIER BADGES — Core visual cue separating Coordinator Only vs Docker Full vs K8s Full */
+.tier-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.8px; font-weight: 700; line-height: 1.35;
+  padding: 2px 9px; border-radius: 9999px; border: 1px solid transparent;
+  white-space: nowrap; vertical-align: middle;
+}
+.tier-pill.is-solo     { background: var(--green-bg);  color: var(--green);  border-color: var(--green-bd); }
+.tier-pill.is-solo-cfg { background: var(--amber-bg);  color: var(--amber);  border-color: var(--amber-bd); }
+.tier-pill.is-docker   { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+.tier-pill.is-k8s      { background: var(--blue-bg);   color: var(--blue);   border-color: var(--blue-bd); }
+.tier-pill.is-none     { background: var(--red-bg);    color: var(--red);    border-color: var(--red-bd); }
+.tier-pill.is-purple   { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-bd); }
+
+/* Scope Banner at top of pages */
+.scope-banner {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  margin: 0 0 22px; padding: 13px 18px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 13.8px; color: var(--ink-2);
+}
+.scope-banner.is-solo-scope { background: var(--green-bg); border-color: var(--green-bd); }
+.scope-banner.is-docker-scope { background: var(--accent-soft); border-color: var(--accent-border); }
+
+/* Verdict Box ("一句话先给结论" — chat-style clarity) */
+.verdict-box {
+  margin: 16px 0 26px; padding: 18px 22px; border-radius: 16px;
+  background: var(--card-bg); border: 1px solid var(--accent-border);
+  border-left: 4px solid var(--accent); box-shadow: var(--shadow-xs);
+}
+.vb-kicker { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.02em; }
+.vb-main { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.55; margin: 0 0 8px; }
+.vb-sub { font-size: 14px; color: var(--ink-2); margin: 0; line-height: 1.7; }
+
+/* Conversational Q&A Bubble Card */
+.chat-qa {
+  border: 1px solid var(--border); border-radius: 16px; background: var(--card-bg);
+  margin: 0 0 18px; overflow: hidden; box-shadow: var(--shadow-xs); scroll-margin-top: 84px;
+}
+.cqa-q {
+  padding: 15px 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.cqa-q-text { font-size: 15.8px; font-weight: 700; color: var(--ink); line-height: 1.48; flex: 1; min-width: 220px; }
+.cqa-a { padding: 18px 20px; }
+.cqa-tldr {
+  padding: 12px 15px; border-radius: 12px; background: var(--teal-bg); border: 1px solid var(--teal-bd);
+  font-size: 14.5px; color: var(--ink); margin-bottom: 14px; line-height: 1.68;
+}
+.cqa-tldr strong { color: var(--teal); }
+.cqa-warn {
+  margin-top: 12px; padding: 11px 14px; border-radius: 11px;
+  background: var(--amber-bg); border: 1px solid var(--amber-bd);
+  font-size: 13.5px; color: var(--ink-2); line-height: 1.65;
+}
+.cqa-warn strong { color: var(--amber); }
+
+/* Callout Notes */
+.note {
+  margin: 18px 0 22px; padding: 17px 20px; border-radius: 14px;
+  background: var(--teal-bg); border: 1px solid var(--teal-bd);
+  font-size: 14.2px; line-height: 1.72; color: var(--ink-2);
+}
+.note .note-title { font-weight: 700; color: var(--teal); margin-bottom: 6px; font-size: 14.8px; }
+.note.is-warn { background: var(--amber-bg); border-color: var(--amber-bd); }
+.note.is-warn .note-title { color: var(--amber); }
+.note.is-danger { background: var(--red-bg); border-color: var(--red-bd); }
+.note.is-danger .note-title { color: var(--red); }
+
+/* Grids */
+.tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.tri-box {
+  background: var(--card-bg); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 14px; padding: 16px 18px; font-size: 13.8px; line-height: 1.68; color: var(--ink-2);
+  box-shadow: var(--shadow-xs);
+}
+.tri-box strong.tb-title { display: block; font-size: 15.2px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 26px; }
+.doc-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px;
+  background: var(--card-bg); color: inherit; text-decoration: none; box-shadow: var(--shadow-xs);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+a.doc-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); text-decoration: none; }
+.dc-kicker { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.dc-title { font-size: 16.2px; font-weight: 700; color: var(--ink); margin: 0 0 7px; line-height: 1.38; }
+.dc-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; line-height: 1.64; }
+.dc-foot { font-size: 13.2px; font-weight: 700; color: var(--accent); }
+
+/* Tables */
+.table-wrap {
+  width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  margin: 16px 0 24px; border: 1px solid var(--border); border-radius: 16px;
+  background: var(--card-bg); box-shadow: var(--shadow-xs);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.6px; line-height: 1.64; }
+th {
+  text-align: left; font-weight: 700; color: var(--ink);
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+  background: var(--surface); white-space: nowrap; font-size: 12.6px;
+}
+td { padding: 12px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--ink-2); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+
+/* Dark Obsidian Copyable Script Cards */
+.log-block {
+  border: 1px solid #322F2B; border-radius: 14px; overflow: hidden;
+  margin: 12px 0 16px; background: var(--log-bg); box-shadow: 0 6px 18px rgba(25, 25, 24, 0.12);
+}
+.log-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 14px; background: var(--log-bar); border-bottom: 1px solid #36332E;
+  color: #D9D4C9; font-size: 12.2px; font-weight: 600; flex-wrap: wrap;
+}
+.term-dots { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; }
+.tdot { width: 9px; height: 9px; border-radius: 50%; }
+.tdot.is-r { background: #E06C60; } .tdot.is-y { background: #E5B567; } .tdot.is-g { background: #78B892; }
+.log-head-l { display: flex; align-items: center; flex: 1; min-width: 0; }
+.log-head-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.copy-btn {
+  border: 1px solid #4E4A43; background: rgba(255,255,255,0.06); color: #EDEAE2;
+  border-radius: 9999px; padding: 3px 11px; font-size: 11.6px; cursor: pointer; font-family: var(--sans); font-weight: 600;
+}
+.copy-btn.is-primary { background: #C96442; border-color: #C96442; color: #FFFFFF; }
+.copy-btn:hover { background: rgba(217, 119, 87, 0.30); border-color: #DF8161; color: #FFFFFF; }
+pre.chat-pre {
+  margin: 0; padding: 15px 18px;
+  font-family: var(--sans); font-size: 14.5px; line-height: 1.76;
+  color: var(--log-ink); white-space: pre-wrap; word-break: break-word;
+}
+pre.chat-pre.is-code { font-family: var(--mono); font-size: 13.2px; line-height: 1.65; }
+
+/* Red vs Green Compare Pair */
+.log-pair { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+.log-case { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card-bg); }
+.log-case.is-bad  { border-color: var(--red-bd); }
+.log-case.is-good { border-color: var(--green-bd); }
+.log-case .log-block { margin: 0; border: none; border-radius: 0; box-shadow: none; }
+.lc-body-quote { padding: 14px 18px; font-size: 14.4px; line-height: 1.72; color: var(--ink); }
+.lc-pill {
+  display: inline-flex; font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 9999px; margin-right: 8px;
+}
+.log-case.is-bad .lc-pill { background: var(--red); color: #FFF; }
+.log-case.is-good .lc-pill { background: var(--green); color: #FFF; }
+.lc-explain { padding: 11px 18px; font-size: 13.4px; line-height: 1.66; color: var(--ink-2); border-top: 1px solid var(--border); }
+.log-case.is-bad .lc-explain { background: var(--red-bg); border-top-color: var(--red-bd); }
+.log-case.is-good .lc-explain { background: var(--green-bg); border-top-color: var(--green-bd); }
+
+/* Accordion / Details */
+.bug-card {
+  border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg);
+  margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow-xs); scroll-margin-top: 84px;
+}
+.bug-card > summary {
+  list-style: none; cursor: pointer; padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card-bg);
+}
+.bug-card > summary::-webkit-details-marker { display: none; }
+.bug-card[open] > summary { background: var(--surface); border-bottom: 1px solid var(--border); }
+.bc-sum-main { flex: 1; min-width: 0; }
+.bc-top-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 4px; }
+.bc-id { font-family: var(--mono); font-size: 11.8px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 999px; }
+.bc-title { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.42; }
+.bc-chev { font-size: 12.2px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.bug-card[open] .bc-chev { background: var(--accent); color: #FFF; }
+.bc-body { padding: 16px 18px; }
+
+.bs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.bs-box { border-radius: 12px; padding: 13px 15px; border: 1px solid var(--border); background: var(--surface); font-size: 13.6px; line-height: 1.68; color: var(--ink-2); }
+.bs-box.is-fix { background: var(--teal-bg); border-color: var(--teal-bd); }
+.bs-box.is-purple { background: var(--purple-bg); border-color: var(--purple-bd); }
+.bs-box.is-impact { background: var(--amber-bg); border-color: var(--amber-bd); }
+.bs-box.is-bad { background: var(--red-bg); border-color: var(--red-bd); }
+.bs-head { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+.bs-box.is-fix .bs-head { color: var(--teal); }
+.bs-box.is-purple .bs-head { color: var(--purple); }
+.bs-box.is-impact .bs-head { color: var(--amber); }
+.bs-box.is-bad .bs-head { color: var(--red); }
+
+.sub-anatomy { border: 1px solid var(--purple-bd); border-radius: 12px; background: var(--purple-bg); padding: 11px 16px; margin: 10px 0 18px; }
+.sub-anatomy > summary { list-style: none; cursor: pointer; font-size: 13.6px; font-weight: 700; color: var(--purple); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sub-anatomy > summary::-webkit-details-marker { display: none; }
+.sub-anatomy > summary::before { content: "追问怎么答"; font-size: 11px; background: var(--purple); color: #FFF; padding: 1px 8px; border-radius: 999px; }
+.sub-anatomy[open] > summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--purple-bd); }
+.sub-anatomy p { margin: 0 0 6px; font-size: 13.6px; color: var(--ink-2); }
+
+/* Tabs */
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 18px; }
+.tab-btn {
+  border: 1px solid var(--border); background: var(--surface);
+  padding: 7px 14px; min-height: 36px; border-radius: 9999px;
+  font-size: 13.2px; font-weight: 600; color: var(--ink-2); cursor: pointer; font-family: var(--sans);
+}
+.tab-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+.tab-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); font-weight: 700; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Checklist */
+.check-card {
+  display: flex; align-items: flex-start; gap: 13px; padding: 15px 18px; margin-bottom: 10px;
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; cursor: pointer;
+}
+.check-card.done { background: var(--teal-bg); border-color: var(--teal-bd); }
+.check-box {
+  width: 21px; height: 21px; border-radius: 6px; border: 2px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  color: transparent; background: var(--bg); font-weight: 700; font-size: 12.5px;
+}
+.check-card.done .check-box { background: var(--teal); border-color: var(--teal); color: #FFF; }
+
+/* Pager & Search Modal */
+.pager { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pager-card { display: block; padding: 16px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); color: var(--ink); text-decoration: none; }
+.pager-card:hover { border-color: var(--accent); background: var(--accent-soft-2); text-decoration: none; }
+.pager-card.is-next { text-align: right; }
+.pager-dir { display: block; font-size: 11.8px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.pager-lbl { font-size: 15px; font-weight: 700; color: var(--accent); }
+
+.search-modal { position: fixed; inset: 0; z-index: 200; background: rgba(15,23,42,0.48); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding: min(80px, 10vh) 16px 20px; }
+.search-modal.open { display: flex; }
+.sm-dialog { width: 100%; max-width: 600px; background: var(--bg); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); overflow: hidden; }
+.sm-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.sm-input { flex: 1; border: none; outline: none; background: transparent; font-family: var(--sans); font-size: 15px; color: var(--ink); }
+.sm-results { max-height: 62vh; overflow-y: auto; padding: 10px; }
+.sm-item { display: block; padding: 11px 14px; border-radius: 11px; color: var(--ink); text-decoration: none; margin-bottom: 4px; }
+.sm-item:hover { background: var(--accent-soft); text-decoration: none; }
+.sm-item-t { font-size: 14.2px; font-weight: 700; color: var(--ink); }
+.sm-item-s { font-size: 12.4px; color: var(--muted); margin-top: 2px; }
+.sm-empty { padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 1220px) {
+  .layout { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .toc { display: none; } .mobile-toc { display: block; }
+  .article { padding: 28px 28px 80px; }
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .menu-btn { display: inline-flex; }
+  .header-right a.nav-pill { display: none; }
+  .sidebar {
+    position: fixed; top: var(--header-h); bottom: 0; left: 0;
+    width: min(296px, 84vw); height: calc(100vh - var(--header-h)); z-index: 85;
+    transform: translateX(-104%); transition: transform 0.22s ease; border-right: 1px solid var(--border);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .article { padding: 22px 18px 72px; }
+  .tri-grid, .card-grid, .bs-pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .brand-ver, .search-trigger .st-text, .search-trigger .st-keys { display: none; }
+  .search-trigger { flex: 0 0 38px; width: 38px; padding: 0; justify-content: center; margin-left: auto; }
+  .pager { grid-template-columns: 1fr; }
+  .pager-card.is-next { text-align: left; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="../">
+        <svg class="brand-atom" viewBox="-12 -12 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="0" cy="0" r="2.2" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="1.25" fill="none">
+            <ellipse rx="10" ry="4.2"/>
+            <ellipse rx="10" ry="4.2" transform="rotate(60)"/>
+            <ellipse rx="10" ry="4.2" transform="rotate(120)"/>
+          </g>
+        </svg>
+        <span>MindIE-Motor</span>
+      </a>
+      <span class="brand-ver">大白话实战版 · 8 页</span>
+    </div>
+
+    <button class="search-trigger" id="openSearchBtn" type="button" aria-label="搜索手册">
+      <span class="st-left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="st-text">搜：独立版、虚推、坏卡、Proxy、MiniMax、1P1D...</span>
+      </span>
+      <span class="st-keys"><span class="kbd">⌘</span><span class="kbd">K</span></span>
+    </button>
+
+    <nav class="header-right">
+      <a href="../" class="nav-pill">总览</a><a href="../tiers/" class="nav-pill">三档严分</a><a href="../proxy-replace/" class="nav-pill">平替Proxy</a><a href="../cases/" class="nav-pill is-current">实战案例</a><a href="../chat-scripts/" class="nav-pill">微信话术</a><a href="../jargon-and-redlines/" class="nav-pill">黑话红线</a><a href="../faq/" class="nav-pill">快查问答</a>
+      <a class="icon-btn" href="https://github.com/studioaower/motor-promotion-playbook" target="_blank" rel="noopener" title="查看 GitHub 仓库">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56v-2.01c-3.2.7-3.88-1.39-3.88-1.39-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" title="切换浅色/深色" aria-label="切换浅色/深色">
+        <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="nav-group"><div class="nav-group-title">第一步：先分清三档（绝不混！）</div><a class="nav-item" href="../"><span class="nav-num">01</span><span>首页：30 秒看懂全景</span></a><a class="nav-item" href="../tiers/"><span class="nav-num">02</span><span>独立版 vs Docker 全量 vs K8s 全量</span></a><a class="nav-item" href="../triage/"><span class="nav-num">03</span><span>什么客户该推？两台 A2 怎么判？</span></a></div><div class="nav-group"><div class="nav-group-title">第二步：按场景拿方案与话术</div><a class="nav-item" href="../proxy-replace/"><span class="nav-num">04</span><span>只换门口：平替 Proxy 的 1 条命令</span></a><a class="nav-item active" href="../cases/"><span class="nav-num">05</span><span>两大实战案例（8 机 & 双机 1P1D）</span></a><a class="nav-item" href="../chat-scripts/"><span class="nav-num">06</span><span>微信怎么聊：分轮次短句剧本</span></a></div><div class="nav-group"><div class="nav-group-title">第三步：开口工具箱（随时速查）</div><a class="nav-item" href="../jargon-and-redlines/"><span class="nav-num">07</span><span>黑话秒译、大 EP 与防吹牛红线</span></a><a class="nav-item" href="../faq/"><span class="nav-num">08</span><span>客户灵魂拷问速查 & 聊前自检</span></a></div>
+    <div class="sidebar-legend">
+      <strong>全站档位徽章图例（绝不混淆）</strong>
+      <span class="tier-pill is-solo">🟢 独立版自带</span> 1 条命令就有<br/>
+      <span class="tier-pill is-solo-cfg">🟡 独立版可开(配JSON)</span> 独立版加 JSON 可开<br/>
+      <span class="tier-pill is-docker">🟠 需全量 Docker</span> 免 K8s 全量版才有<br/>
+      <span class="tier-pill is-k8s">🔵 仅全量 K8s</span> 仅 K8s 全托管才有
+    </div></aside>
+  <div class="main-wrap">
+    <main class="article">
+      <details class="mobile-toc"><summary>本页目录（2 节）</summary><ul><li><a href="#case-minimax">案例一：8 机 4P4D MiniMax</a></li><li><a href="#case-dsv4">案例二：双机裸 Docker DSV4</a></li></ul></details>
+      
+    <div class="eyebrow">05 · 照着抄的实战全案（每个卖点都已标清档位！）</div>
+    <h1>两大真实局点拆解：8 机 MiniMax &amp; 双机裸 Docker DSV4</h1>
+    <p class="lead">
+      点击下方按钮切换两个真实典型客户局点——一个是<strong>零基础的 8 机黄金大单</strong>，一个是<strong>已经写好裸 Docker 脚本的双机 1P1D 攻坚局点</strong>。全部用大白话讲透，且严格标明每项能力属于哪一档。
+    </p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab-group="cases" onclick="switchTab('cases', 'case-minimax', this)">案例一：8 机 4*1P + 4*1D 跑 MiniMax-M2.5（零基础）</button>
+      <button type="button" class="tab-btn" data-tab-group="cases" onclick="switchTab('cases', 'case-dsv4', this)">案例二：双机裸 Docker 1P1D 跑 DSV4-Flash（推全量）</button>
+    </div>
+
+    <!-- ==================== CASE 1: 8-NODE MINIMAX ==================== -->
+    <div id="case-minimax" class="tab-panel active" data-panel-group="cases">
+      
+    <div class="verdict-box">
+      <div class="vb-kicker">一句话结论：8 机 4*1P + 4*1D 是教科书级黄金目标局点，强烈推荐直接推全量 Motor！</div>
+      <p class="vb-main">MiniMax-M2.5-w8a8 是 ~229B 的 MoE 模型（256 专家选 8，每次激活约 10B），W8A8 权重约 230GB 单机刚好装下：8 台 A2 单实例 EP=8，8 台 A3 单实例 EP=16。</p>
+      <p class="vb-sub">有 K8s 推 <span class="tier-pill is-k8s">🔵 仅全量 K8s</span>；无 K8s 推 <span class="tier-pill is-docker">🟠 需全量 Docker</span>；如果客户极其保守只想先试水，才用 <span class="tier-pill is-solo-cfg">🟡 独立版可开(配JSON)</span> 先接管 4P4D 路由。</p>
+    </div>
+
+      <h3 id="mm-specs">1. 30 秒吃透模型底牌（开会随口说出来，瞬间显专业）</h3>
+      <ul>
+        <li><strong>为啥客户用 <code>w8a8</code>？</strong> 原版是 Block-wise FP8（~230GB），昇腾 A2/A3 不支持原生直跑（仅 A5/950 支持），转 BF16 会胀到 ~458GB 单机装不下；转 <code>w8a8</code> 后 ~230GB，单台 A2(512G) 或 A3(1T) 都能独立装下 1 个实例并留够 KV 显存。</li>
+        <li><strong><code>4*1P + 4*1D</code> 是多少 EP？</strong> 8 台机器跑 4 个 P + 4 个 D = <strong>每台机器独立跑 1 个单机实例</strong>（单机内 EP + 多实例水平扩展）。开启 <code>--enable-expert-parallel</code> 后 <code>EP = DP × TP</code>：<strong>A2 8 卡机就是 <code>EP=8</code></strong>（每卡 32 专家）；<strong>A3 16 Die 机就是 <code>EP=16</code></strong>（常见 <code>DP4+TP4+EP16</code>）。</li>
+        <li><strong>顺手送客户的 3 个避坑彩蛋：</strong>① 量化设 <code>--quantization ascend</code>；② 开 EP 记得设 <code>HCCL_OP_EXPANSION_MODE=AIV</code> + <code>VLLM_ASCEND_ENABLE_FLASHCOMM1=1</code> 防乱码；③ 解析器配对 <code>--tool-call-parser minimax_m2</code> 和 <code>--reasoning-parser minimax_m2_append_think</code>。</li>
+      </ul>
+
+      <h3 id="mm-pains">2. 这套 8 机 4P4D 最可能踩的 5 个痛点（严格标清哪档解决！）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>8 机 4P4D 必踩痛点</th><th>解决需要哪一档？</th><th>大白话怎么帮他解？</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 跨 8 机手工配对易错，且 4P4D 配比未必最优</strong>（长思考偏 D 重，长代码偏 P 重）</td>
+              <td><span class="tier-pill is-docker">🟠 需全量 Docker</span> 或 <span class="tier-pill is-k8s">🔵 仅全量 K8s</span></td>
+              <td>一份 <code>user_config.json</code> 统管 8 台机器，改两行实例数即可切 <code>3P5D / 5P3D</code> 实测最优吞吐。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 多轮 Coding Agent 缓存散落 4 台 P，命中率掉到 1/4</strong></td>
+              <td><span class="tier-pill is-solo-cfg">🟡 独立版可开(配JSON)</span> 或全量版</td>
+              <td>开启 <code>KV 亲和路由</code>，把同一多轮会话精准派给手里有热缓存且不忙的那台 P（全量版还能配二级共享池与完整多 DP 亲和）。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 4 条超长代码仓任务把 4 台 P 全堵死</strong></td>
+              <td><span class="tier-pill is-solo-cfg">🟡 独立版可开(配JSON)</span> 或全量版</td>
+              <td>开启 <code>长短请求动态分桶</code>，把几万字重单和一句话短问题分道放行。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 8 台里任意 1 台显卡“静默假死”，线上 25% 随机报错</strong></td>
+              <td><span class="tier-pill is-docker">🟠 需全量 Docker</span> 或 <span class="tier-pill is-k8s">🔵 仅全量 K8s</span><br/><small>（独立版只能连败被动熔断，不能虚推和自动重启！）</small></td>
+              <td>全量版护工 <code>空闲虚推</code> 抓假死秒摘流（剩下 3 台无感顶住）+ 容器内自动原地重拉；还可配流式断点续推。</td>
+            </tr>
+            <tr>
+              <td><strong>5. 跨 8 机偶发慢请求，登 8 台机翻日志查不出谁慢</strong></td>
+              <td><span class="tier-pill is-solo-cfg">🟡 独立版可开(配JSON)</span> 或全量版</td>
+              <td>开启 <code>OpenTelemetry Trace</code>，输入请求号 10 秒看清落到哪台 P、哪台 D、各花几毫秒。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="mm-scripts">3. 客户一点不了解 Motor：两版零基础大白话介绍（直接复制）</h3>
+      
+    <div class="log-block" data-raw="简单介绍一下：MindIE-Motor 是昇腾原厂开源的推理服务化调度与高可用组件。它不替换你们现有的 vLLM 引擎，而是架在你们这 8 台服务器（4P + 4D）前面做统一管控和智能派单。
+
+针对你们目前 8 机跑 MiniMax-M2.5 的 4P4D 架构，它主要帮咱们解决三件实际的事：
+1. 把 4 台 P 和 4 台 D 管成一个整体：多轮 Agent / 长代码请求自动派给有历史缓存的 P 节点省重复计算，长短请求也能分道防堵车；
+2. 8 台机器高可用兜底（全量模式）：任何 1 台 P 或 D 出现进程崩溃或显卡静默假死，自动探测秒级摘流切给另外 3 台顶住，并在容器内自动原地重启，不用人盯着；
+3. 慢请求白盒排障：每条请求落到了哪台 P、哪台 D、各耗时多少毫秒一眼能查到，调 4P4D 配比和查毛刺都省事很多。
+
+如果你们想先零改造小步试调度效果，可以先用纯 CPU 独立模式挂在现有 vLLM 前面；如果连 8 台机器统一编排和假死自动重启也一起省心管起来，直接上免 K8s 纯 Docker 全量版或 K8s 版就行。要不要拿现场环境对一组真实请求看看？">
+      <div class="log-head">
+        <div class="log-head-l">
+          <span class="term-dots"><span class="tdot is-r"></span><span class="tdot is-y"></span><span class="tdot is-g"></span></span>
+          <span>微信 / 群消息版（发给零基础客户，分清独立试水和全量托管）</span>
+        </div>
+        <div class="log-head-r"><button type="button" class="copy-btn is-primary" onclick="copyChat(this, true)">一键连贯复制发微信</button><button type="button" class="copy-btn" onclick="copyChat(this, false)">按行复制</button></div>
+      </div>
+      <pre class="chat-pre">简单介绍一下：MindIE-Motor 是昇腾原厂开源的推理服务化调度与高可用组件。它不替换你们现有的 vLLM 引擎，而是架在你们这 8 台服务器（4P + 4D）前面做统一管控和智能派单。
+
+针对你们目前 8 机跑 MiniMax-M2.5 的 4P4D 架构，它主要帮咱们解决三件实际的事：
+1. 把 4 台 P 和 4 台 D 管成一个整体：多轮 Agent / 长代码请求自动派给有历史缓存的 P 节点省重复计算，长短请求也能分道防堵车；
+2. 8 台机器高可用兜底（全量模式）：任何 1 台 P 或 D 出现进程崩溃或显卡静默假死，自动探测秒级摘流切给另外 3 台顶住，并在容器内自动原地重启，不用人盯着；
+3. 慢请求白盒排障：每条请求落到了哪台 P、哪台 D、各耗时多少毫秒一眼能查到，调 4P4D 配比和查毛刺都省事很多。
+
+如果你们想先零改造小步试调度效果，可以先用纯 CPU 独立模式挂在现有 vLLM 前面；如果连 8 台机器统一编排和假死自动重启也一起省心管起来，直接上免 K8s 纯 Docker 全量版或 K8s 版就行。要不要拿现场环境对一组真实请求看看？</pre>
+    </div>
+      
+    <div class="log-block" data-raw="看咱们规划的是 8 台机器跑 MiniMax-M2.5-w8a8 的 4P + 4D PD 分离，这刚好是 MindIE-Motor 最对口的场景。
+
+可以把 vLLM 理解成每台机器上干活的引擎，Motor 是架在这 8 台机器上面的“集群管家”——不改引擎内核，帮咱们把分散的 8 台机器拧成一个生产级服务：
+第一是智能派单，跑多轮代码和工具调用时，4 台 P 如果随机轮询会浪费四分之三的历史缓存，Motor 能做 KV 亲和选卡和长短分流；
+第二是省心运维（上全量版），8 台机器难免遇到单台假死或崩掉，Motor 能自动探测假死切给剩下 3 台不断服，并自动清显存原地拉活，一键改两行数字就能调 3P5D / 5P3D 配比；
+第三是排障透明，每条请求在 P 和 D 各花多少毫秒全有链路记录。
+
+不装 K8s 也能用纯 Docker 全量模式，或者先只挂一个纯 CPU 独立调度网关试效果。">
+      <div class="log-head">
+        <div class="log-head-l">
+          <span class="term-dots"><span class="tdot is-r"></span><span class="tdot is-y"></span><span class="tdot is-g"></span></span>
+          <span>开会 1 分钟口头开场白版</span>
+        </div>
+        <div class="log-head-r"><button type="button" class="copy-btn is-primary" onclick="copyChat(this, true)">一键连贯复制发微信</button><button type="button" class="copy-btn" onclick="copyChat(this, false)">按行复制</button></div>
+      </div>
+      <pre class="chat-pre">看咱们规划的是 8 台机器跑 MiniMax-M2.5-w8a8 的 4P + 4D PD 分离，这刚好是 MindIE-Motor 最对口的场景。
+
+可以把 vLLM 理解成每台机器上干活的引擎，Motor 是架在这 8 台机器上面的“集群管家”——不改引擎内核，帮咱们把分散的 8 台机器拧成一个生产级服务：
+第一是智能派单，跑多轮代码和工具调用时，4 台 P 如果随机轮询会浪费四分之三的历史缓存，Motor 能做 KV 亲和选卡和长短分流；
+第二是省心运维（上全量版），8 台机器难免遇到单台假死或崩掉，Motor 能自动探测假死切给剩下 3 台不断服，并自动清显存原地拉活，一键改两行数字就能调 3P5D / 5P3D 配比；
+第三是排障透明，每条请求在 P 和 D 各花多少毫秒全有链路记录。
+
+不装 K8s 也能用纯 Docker 全量模式，或者先只挂一个纯 CPU 独立调度网关试效果。</pre>
+    </div>
+    </div>
+
+    <!-- ==================== CASE 2: 2-NODE DSV4 1P1D ==================== -->
+    <div id="case-dsv4" class="tab-panel" data-panel-group="cases">
+      
+    <div class="verdict-box">
+      <div class="vb-kicker">一句话结论：双机裸 Docker 跑通了 1P1D，照样能推全量 Motor！走“急压测先 1 条命令换独立网关 → 上线切免 K8s 纯 Docker 全量版”两步走！</div>
+      <p class="vb-main">千万别逼 2 台裸 Docker 物理机装 K8s，也别在只有 1 台 P 的机器上乱吹“算得更快 / 前缀降 TTFT 30%”！</p>
+      <p class="vb-sub">专打他文档里自己写出来的痛点：① 门口社区测试 proxy 不抗压/无守护/查不出慢在 P 还是 D（<span class="tier-pill is-solo">🟢 独立版自带</span> 解）；② 进程退出残留 60GB 僵尸显存、假死需半夜人工强杀、手工维护三套脚本怕不对齐（<span class="tier-pill is-docker">🟠 需全量 Docker</span> 解）！</p>
+    </div>
+
+      <h3 id="dsv4-traps">1. 先避开 3 个必死推销雷区（别撞枪口！）</h3>
+      <div class="tri-grid">
+        <div class="tri-box" style="border-top-color:var(--red)">
+          <strong class="tb-title">🚫 雷区 1：吹“能算更快 / 前缀降 TTFT 30%”</strong>
+          他只有 <strong>1 台 P</strong> 没得选卡，且他自己实测早期 <code>v0.23</code> 纯 Mooncake 下 P 不保留跨请求前缀缓存（共享前缀 TTFT 反而更慢）。吹提速必翻车！
+        </div>
+        <div class="tri-box" style="border-top-color:var(--red)">
+          <strong class="tb-title">🚫 雷区 2：逼 2 台裸 Docker 机器装 K8s</strong>
+          人家两台机直接 <code>docker run --net=host</code> 跑得好好的，让装 K8s 直接被拒。必须强调 <strong>免 K8s 的独立版 / 纯 Docker 全量版</strong>！
+        </div>
+        <div class="tri-box" style="border-top-color:var(--red)">
+          <strong class="tb-title">🚫 雷区 3：吹“独立版也能自动重启、清显存、坏卡自动减卡”</strong>
+          独立版只管门口转发！自动重启和清残留显存必须上 <span class="tier-pill is-docker">🟠 需全量 Docker</span>；物理坏卡 DP 减卡仅 <span class="tier-pill is-k8s">🔵 仅全量 K8s</span> 且 284B 7 卡根本装不下！
+        </div>
+      </div>
+
+      <h3 id="dsv4-fault">2. 灵魂拷问：“两台 A2 跑 1P1D 万一坏掉 1 张卡，Motor 有兜底吗？”（源码实话）</h3>
+      <div class="bs-pair">
+        <div class="bs-box is-fix">
+          <span class="bs-head">🛡️ 第一层兜底（最核心保命）· 跨机转单机混部 <span class="tier-pill is-docker">🟠 需全量 Docker</span> / <span class="tier-pill is-k8s">🔵 仅全量 K8s</span></span>
+          裸跑社区 proxy 时，P 或 D 坏 1 台整套 16 卡就 <strong>100% 瘫痪报 503</strong>。<br/>
+          用全量 Motor 显式开启 <code>enable_pd_separation_fallback_to_hybrid: true</code> 后，坏一边时秒级把流量全切给<strong>另一台完好的 8 卡机器自动跑单机混部</strong>顶住（业务不断服）！<br/>
+          <strong>⚠️ 3 个源码硬门控（开口前必核）：</strong>① 模板默认 <code>false</code> 需手动开；② P/D 不能开 <code>pp_size &gt; 1</code>，且 <strong>D 不能开 <code>recompute_scheduler_enable: true</code></strong>（源码 <code>_apply_pd_fallback_guard</code> 会自动禁用！）；③ D 的 <code>max-num-batched-tokens</code> 要留够算 Prefill 的余量。
+        </div>
+        <div class="bs-box is-impact">
+          <span class="bs-head">🔧 第二层兜底（坏卡那台机器本身）· 分清软故障 vs 真物理烧卡</span>
+          • <strong>软故障 / 进程卡死（卡没物理死透）</strong>：<span class="tier-pill is-docker">🟠 需全量 Docker</span> / <span class="tier-pill is-k8s">🔵 仅全量 K8s</span> 护工自动清干净残留显存并在容器内 <code>EngineRelaunch</code> 原地重拉（1~2 分钟复活回 1P1D）；<br/>
+          • <strong>真物理坏死 1 张卡（只剩 7 张卡）</strong>：<code>DP 域缩容</code> 仅 <span class="tier-pill is-k8s">🔵 仅全量 K8s</span> 支持且是整组摘除 DP（<strong>不能把 TP8 变成 TP7</strong>）。像 284B 这种占满 8 卡的大模型剩 7 卡装不下，本机起不来——老老实实靠左边第一层“好机器转混部”兜底等换卡！
+        </div>
+      </div>
+      
+    <div class="log-block" data-raw="两台 A2 跑 1P1D 如果裸跑社区测试脚本，坏任意 1 张卡导致一边停摆，整套 16 卡服务就 100% 瘫痪了；上了全量 Motor 之后分两层兜底：
+1. 如果是进程卡死或软故障（卡没物理死透），全量 Motor 的护工进程虚推检出后会自动清干净残留显存并在容器内原地重启，一两分钟恢复回 1P1D；
+2. 如果某台机器真物理坏死 1 张卡起不来了（284B 大模型少 1 张卡本机确实装不下），在满足配置条件并显式开启 Motor 的 PD 自动降级混部开关后，调度器可以把流量全切给另一台完好的 8 卡机器自动转成单机混部顶住，吞吐虽降但业务绝不会 100% 断服。
+（注：只有 K8s 全量模式下跑多 DP 且显存充裕的中小模型，坏卡那台机器本身才能做 DP 域减卡继续跑；284B 占满 8 卡的大模型就靠完好那台转混部兜底等换卡。）">
+      <div class="log-head">
+        <div class="log-head-l">
+          <span class="term-dots"><span class="tdot is-r"></span><span class="tdot is-y"></span><span class="tdot is-g"></span></span>
+          <span>解释“1P1D 坏 1 张卡怎么兜底”的稳妥原话（一键复制）</span>
+        </div>
+        <div class="log-head-r"><button type="button" class="copy-btn is-primary" onclick="copyChat(this, true)">一键连贯复制发微信</button><button type="button" class="copy-btn" onclick="copyChat(this, false)">按行复制</button></div>
+      </div>
+      <pre class="chat-pre">两台 A2 跑 1P1D 如果裸跑社区测试脚本，坏任意 1 张卡导致一边停摆，整套 16 卡服务就 100% 瘫痪了；上了全量 Motor 之后分两层兜底：
+1. 如果是进程卡死或软故障（卡没物理死透），全量 Motor 的护工进程虚推检出后会自动清干净残留显存并在容器内原地重启，一两分钟恢复回 1P1D；
+2. 如果某台机器真物理坏死 1 张卡起不来了（284B 大模型少 1 张卡本机确实装不下），在满足配置条件并显式开启 Motor 的 PD 自动降级混部开关后，调度器可以把流量全切给另一台完好的 8 卡机器自动转成单机混部顶住，吞吐虽降但业务绝不会 100% 断服。
+（注：只有 K8s 全量模式下跑多 DP 且显存充裕的中小模型，坏卡那台机器本身才能做 DP 域减卡继续跑；284B 占满 8 卡的大模型就靠完好那台转混部兜底等换卡。）</pre>
+    </div>
+
+      <h3 id="dsv4-full">3. 还能推全量 Motor 吗？大白话讲清“全量纯 Docker 版”比独立版多啥！</h3>
+      <ul>
+        <li><strong>只装 <span class="tier-pill is-solo">🟢 独立版自带</span>（独立模式）</strong>：只在门口换了个靠谱的正式接待员；后厨机器要是假死了、残留进程占死 60GB 显存了，接待员管不着，还得人爬起来敲命令强杀。</li>
+        <li><strong>上 <span class="tier-pill is-docker">🟠 需全量 Docker</span>（免 K8s 纯 Docker 全量模式，<code>docker_deploy.py</code>）</strong>：多出贴身护工 + 总控管家，直击他文档里的 3 个痛点：
+          <ol>
+            <li><strong>自动虚推抓假死 + 容器内原地重启</strong>：24 小时压测和上线不用人通宵盯盘；</li>
+            <li><strong>重启前自动清干净 60GB 残留僵尸显存</strong>：再也不用人工循环 <code>npu-smi</code> 查 PID <code>kill -9</code>；</li>
+            <li><strong>一份配置统管双机 + <code>vllm_to_motor.py</code> 无缝迁移</strong>：不用手改 P/D/Proxy 三套脚本怕配错，升级正式镜像时还可直接复用 Motor 仓内 A2 256K 官方典配。</li>
+          </ol>
+        </li>
+      </ul>
+
+      <h3 id="dsv4-scripts">4. 胜率最高的“两步走”大白话沟通话术（一键复制）</h3>
+      
+    <div class="log-block" data-raw="看了你们那份双机 1P1D 部署文档，两台机器的模型参数已经调得很扎实了。
+
+不过看你们门口转发请求用的还是社区例子里自带的那个测试脚本（proxy），接下来要跑 64 并发 24 小时稳定性压测和正式上线，它有几个隐患：默认单进程高并发容易卡、没看门守护崩了就断流、慢请求查不出慢在 P 还是慢在 D、管理接口也没做安全隔离。
+
+如果你们这几天急着压测不想动后面的 P 和 D 容器，最轻的办法就是只用 1 条命令把门口测试 proxy 换成我们原厂正式的 Coordinator 独立模式（纯 CPU 零侵入）：自带多进程无锁并发 + 看门守护防崩 + 请求级 P/D 耗时追踪 + 管理口安全隔离；而且后面加第 2 台 P 机器扩容也不用重搭网关。要不要先发个包平替试一下？">
+      <div class="log-head">
+        <div class="log-head-l">
+          <span class="term-dots"><span class="tdot is-r"></span><span class="tdot is-y"></span><span class="tdot is-g"></span></span>
+          <span>话术 A · 急着压测不想动后端？先推 1 条命令平替门口独立网关（仅讲独立版真能力）</span>
+        </div>
+        <div class="log-head-r"><button type="button" class="copy-btn is-primary" onclick="copyChat(this, true)">一键连贯复制发微信</button><button type="button" class="copy-btn" onclick="copyChat(this, false)">按行复制</button></div>
+      </div>
+      <pre class="chat-pre">看了你们那份双机 1P1D 部署文档，两台机器的模型参数已经调得很扎实了。
+
+不过看你们门口转发请求用的还是社区例子里自带的那个测试脚本（proxy），接下来要跑 64 并发 24 小时稳定性压测和正式上线，它有几个隐患：默认单进程高并发容易卡、没看门守护崩了就断流、慢请求查不出慢在 P 还是慢在 D、管理接口也没做安全隔离。
+
+如果你们这几天急着压测不想动后面的 P 和 D 容器，最轻的办法就是只用 1 条命令把门口测试 proxy 换成我们原厂正式的 Coordinator 独立模式（纯 CPU 零侵入）：自带多进程无锁并发 + 看门守护防崩 + 请求级 P/D 耗时追踪 + 管理口安全隔离；而且后面加第 2 台 P 机器扩容也不用重搭网关。要不要先发个包平替试一下？</pre>
+    </div>
+      
+    <div class="log-block" data-raw="看了你们那份双机 1P1D 文档，模型参数已经调得很成熟了，不过看到文档里提到两个上线后挺头疼的运维点：一是门口用的还是社区测试 proxy 脚本，没守护也没法查每条请求在 P 和 D 各花几秒；二是进程异常退出后经常残留孤儿进程占死 60GB 显存，半夜机器如果假死还得人工上去循环查 PID 强杀重拉。
+
+其实你们现场不用装 K8s，直接用我们官方的 MindIE-Motor 纯 Docker 全量模式就能整套托管起来：
+1. 你们刚调好的模型和并行参数完全保留（有现成工具直接转成一份统一配置，不用手工维护三套脚本怕配不一致）；
+2. 每台机器多一个贴身护工进程，平时自动虚推探测显卡有没有假死，模型崩了自动清干净 60GB 残留显存进程并在容器内原地重启拉活，跑 24 小时压测和上线不用人通宵盯着；
+3. 门口转发同步升级为正式多进程网关，慢在 P 还是慢在 D 10 秒查清，满足条件时还能配单边故障自动转混部保不断服。
+
+如果这几天急着先压测，可以先用 1 条命令换门口独立网关；准备定版上线时，直接切纯 Docker 全量模式一键托管，你看咱们按哪个节奏对一下？">
+      <div class="log-head">
+        <div class="log-head-l">
+          <span class="term-dots"><span class="tdot is-r"></span><span class="tdot is-y"></span><span class="tdot is-g"></span></span>
+          <span>话术 B · 定版上线连护工一起上：直接两步走推全量纯 Docker 版</span>
+        </div>
+        <div class="log-head-r"><button type="button" class="copy-btn is-primary" onclick="copyChat(this, true)">一键连贯复制发微信</button><button type="button" class="copy-btn" onclick="copyChat(this, false)">按行复制</button></div>
+      </div>
+      <pre class="chat-pre">看了你们那份双机 1P1D 文档，模型参数已经调得很成熟了，不过看到文档里提到两个上线后挺头疼的运维点：一是门口用的还是社区测试 proxy 脚本，没守护也没法查每条请求在 P 和 D 各花几秒；二是进程异常退出后经常残留孤儿进程占死 60GB 显存，半夜机器如果假死还得人工上去循环查 PID 强杀重拉。
+
+其实你们现场不用装 K8s，直接用我们官方的 MindIE-Motor 纯 Docker 全量模式就能整套托管起来：
+1. 你们刚调好的模型和并行参数完全保留（有现成工具直接转成一份统一配置，不用手工维护三套脚本怕配不一致）；
+2. 每台机器多一个贴身护工进程，平时自动虚推探测显卡有没有假死，模型崩了自动清干净 60GB 残留显存进程并在容器内原地重启拉活，跑 24 小时压测和上线不用人通宵盯着；
+3. 门口转发同步升级为正式多进程网关，慢在 P 还是慢在 D 10 秒查清，满足条件时还能配单边故障自动转混部保不断服。
+
+如果这几天急着先压测，可以先用 1 条命令换门口独立网关；准备定版上线时，直接切纯 Docker 全量模式一键托管，你看咱们按哪个节奏对一下？</pre>
+    </div>
+    </div>
+    
+      <nav class="pager"><a class="pager-card" href="../proxy-replace/"><span class="pager-dir">上一页 · 04</span><span class="pager-lbl">← 只换门口：平替 Proxy 的 1 条命令</span></a><a class="pager-card is-next" href="../chat-scripts/"><span class="pager-dir">下一页 · 06</span><span class="pager-lbl">微信怎么聊：分轮次短句剧本 →</span></a></nav>
+    </main>
+  </div>
+  <aside class="toc"><div class="toc-title">本页目录</div><ul class="toc-list"><li><a href="#case-minimax">案例一：8 机 4P4D MiniMax</a></li><li><a href="#case-dsv4">案例二：双机裸 Docker DSV4</a></li></ul></aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="全站检索">
+  <div class="sm-dialog">
+    <div class="sm-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input class="sm-input" id="searchInput" type="text" placeholder="直接搜问题关键词：独立版、全量、虚推、坏卡、Proxy、MiniMax、1P1D..." autocomplete="off" />
+      <span class="kbd" style="cursor:pointer" id="closeSearchBtn">ESC</span>
+    </div>
+    <div class="sm-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const sb = document.getElementById('sidebar'), bd = document.getElementById('sidebarBackdrop'), btn = document.getElementById('menuBtn');
+  function toggle(f) {
+    const o = typeof f === 'boolean' ? f : !sb.classList.contains('open');
+    sb.classList.toggle('open', o); bd.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : '';
+  }
+  if (btn) btn.addEventListener('click', () => toggle());
+  if (bd) bd.addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  if (sb) sb.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+})();
+
+(function() {
+  const btn = document.getElementById('themeToggle'), ico = document.getElementById('themeIcon');
+  const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  const MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  function sync() { if (ico) ico.innerHTML = document.documentElement.getAttribute('data-theme') === 'dark' ? SUN : MOON; }
+  sync();
+  if (btn) btn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) { document.documentElement.removeAttribute('data-theme'); try { localStorage.setItem('motor-playbook-theme', 'light'); } catch(e){} }
+    else { document.documentElement.setAttribute('data-theme', 'dark'); try { localStorage.setItem('motor-playbook-theme', 'dark'); } catch(e){} }
+    sync();
+  });
+})();
+
+(function() {
+  const PREFIX = "../";
+  const ITEMS = [{"t": "首页：30 秒看懂全景", "s": "01 · 30 秒看懂全貌（先分清三档，绝不混！） MindIE-Motor 推广大白话实战手册 这版彻底砍掉了绕口的长篇大论，改成 直接聊天一样的“先给结论 + 大白话拆解 + 严格分清三档功能” 。跟客户开口前，先花 30 秒记住下面这句比喻和一张表，就绝对不会把“独立版”和...", "u": ""}, {"t": "首页：30 秒看懂全景 · 1. 一张表分清三档功能", "s": "1. 一张表分清三档功能", "u": "#master-matrix"}, {"t": "首页：30 秒看懂全景 · 2. 按当前情况直接点进对应页", "s": "2. 按当前情况直接点进对应页", "u": "#quick-jump"}, {"t": "独立版 vs Docker 全量 vs K8s 全量", "s": "02 · 源码级严格拆解（全站最重要的一页） 独立版 vs Docker 全量 vs K8s 全量：绝对不能混！ 之前之所以感觉容易看混，是因为很多人习惯把整个 Motor 的卖点打包一起说，说完又顺嘴推荐最轻的 Coordinator Only ——结果客户真装了独立版才发现“...", "u": "tiers/"}, {"t": "独立版 vs Docker 全量 vs K8s 全量 · 1. 🟢 独立版到底有啥/没啥", "s": "1. 🟢 独立版到底有啥/没啥", "u": "tiers/#tier-1"}, {"t": "独立版 vs Docker 全量 vs K8s 全量 · 2. 🟠 Docker 全量多了啥/缺啥", "s": "2. 🟠 Docker 全量多了啥/缺啥", "u": "tiers/#tier-2"}, {"t": "独立版 vs Docker 全量 vs K8s 全量 · 3. 🔵 K8s 全量独享 6 大招", "s": "3. 🔵 K8s 全量独享 6 大招", "u": "tiers/#tier-3"}, {"t": "独立版 vs Docker 全量 vs K8s 全量 · 4. 6 个千万别混的红绿对照", "s": "4. 6 个千万别混的红绿对照", "u": "tiers/#six-confusions"}, {"t": "什么客户该推？两台 A2 怎么判？", "s": "03 · 先判推不推，再判推哪档 什么客户闭眼推 Motor？两台 A2 到底有没有必要上？ 🙋 你可能会问：“是不是客户想提升 Token 吞吐率，就建议他上 Motor？” ⚠️ 常见误区 💡 一句话大白话结论：千万别冲着“单机随机数据的极限裸 tok/s”去推 Motor！...", "u": "triage/"}, {"t": "什么客户该推？两台 A2 怎么判？ · 误区：裸 tok/s vs 有效吞吐", "s": "误区：裸 tok/s vs 有效吞吐", "u": "triage/#throughput-myth"}, {"t": "什么客户该推？两台 A2 怎么判？ · 1. 闭眼推的 5 类客户痛点", "s": "1. 闭眼推的 5 类客户痛点", "u": "triage/#five-signals"}, {"t": "什么客户该推？两台 A2 怎么判？ · 2. 两台 A2 三种切法分水岭", "s": "2. 两台 A2 三种切法分水岭", "u": "triage/#two-a2"}, {"t": "什么客户该推？两台 A2 怎么判？ · 3. 双机 1P1D 摸底三问话术", "s": "3. 双机 1P1D 摸底三问话术", "u": "triage/#probe-1p1d"}, {"t": "只换门口：平替 Proxy 的 1 条命令", "s": "04 · 最轻切入武器（本页严格仅讲独立版，绝不混全量！） 只换门口：平替社区 Proxy 的 4 个大白话好处 + 1 条命令 🟢 独立版自带 本页严格限定在 Coordinator Only 独立模式！ 只把客户门口的 load_balance_proxy_server_ex...", "u": "proxy-replace/"}, {"t": "只换门口：平替 Proxy 的 1 条命令 · 1. 独立版真自带的 4 个大白话好处", "s": "1. 独立版真自带的 4 个大白话好处", "u": "proxy-replace/#plain-four"}, {"t": "只换门口：平替 Proxy 的 1 条命令 · 2. 源码级双向对比表", "s": "2. 源码级双向对比表", "u": "proxy-replace/#honest-compare"}, {"t": "只换门口：平替 Proxy 的 1 条命令 · 3. 替换前后 1 条命令与零污染装法", "s": "3. 替换前后 1 条命令与零污染装法", "u": "proxy-replace/#one-cmd"}, {"t": "只换门口：平替 Proxy 的 1 条命令 · 4. 客户反问的标准回复话术", "s": "4. 客户反问的标准回复话术", "u": "proxy-replace/#reply-proxy"}, {"t": "两大实战案例（8 机 & 双机 1P1D）", "s": "05 · 照着抄的实战全案（每个卖点都已标清档位！） 两大真实局点拆解：8 机 MiniMax &amp; 双机裸 Docker DSV4 点击下方按钮切换两个真实典型客户局点——一个是 零基础的 8 机黄金大单 ，一个是 已经写好裸 Docker 脚本的双机 1P1D 攻坚局点...", "u": "cases/"}, {"t": "两大实战案例（8 机 & 双机 1P1D） · 案例一：8 机 4P4D MiniMax", "s": "案例一：8 机 4P4D MiniMax", "u": "cases/#case-minimax"}, {"t": "两大实战案例（8 机 & 双机 1P1D） · 案例二：双机裸 Docker DSV4", "s": "案例二：双机裸 Docker DSV4", "u": "cases/#case-dsv4"}, {"t": "微信怎么聊：分轮次短句剧本", "s": "06 · 像真人聊微信一样推进（已彻底修正分档前后打架问题！） 微信怎么聊：分轮次短句剧本（直接一键复制） 每条只有 2~3 句短话，等对方回复再发下一条。 本版最大的修复：第 2 轮和第 3 轮严格对齐档位——如果前面聊的是“假死自动重启”，第 3 轮就递“免 K8s 纯 Do...", "u": "chat-scripts/"}, {"t": "微信怎么聊：分轮次短句剧本 · 第 1 轮：轻量破冰认门", "s": "第 1 轮：轻量破冰认门", "u": "chat-scripts/#r1"}, {"t": "微信怎么聊：分轮次短句剧本 · 第 2 轮：按档位 3 选 1 抛钩子", "s": "第 2 轮：按档位 3 选 1 抛钩子", "u": "chat-scripts/#r2"}, {"t": "微信怎么聊：分轮次短句剧本 · 第 3 轮：没 K8s 严分两条路接话", "s": "第 3 轮：没 K8s 严分两条路接话", "u": "chat-scripts/#r3"}, {"t": "微信怎么聊：分轮次短句剧本 · 第 4–5 轮：锁动作与轻跟进", "s": "第 4–5 轮：锁动作与轻跟进", "u": "chat-scripts/#r4"}, {"t": "黑话秒译、大 EP 与防吹牛红线", "s": "07 · 开口有专业感，绝不吹牛翻车 专业黑话大白话秒译、大 EP 与防吹牛红线 每个黑话右上角都已标清它属于 独立版 / Docker 全量 / K8s 全量 哪一档；切到后面两个 Tab 可速查“大 EP 为什么离不开全量 Motor”和“防吹牛红绿灯”。 11 个高频黑话秒...", "u": "jargon-and-redlines/"}, {"t": "黑话秒译、大 EP 与防吹牛红线 · 11 个高频黑话秒译", "s": "11 个高频黑话秒译", "u": "jargon-and-redlines/#jr-terms"}, {"t": "黑话秒译、大 EP 与防吹牛红线 · 1 分钟看懂大 EP", "s": "1 分钟看懂大 EP", "u": "jargon-and-redlines/#jr-ep"}, {"t": "黑话秒译、大 EP 与防吹牛红线 · 防吹牛红绿对照", "s": "防吹牛红绿对照", "u": "jargon-and-redlines/#jr-red"}, {"t": "客户灵魂拷问速查 & 聊前自检", "s": "08 · 像直接问人一样 3 秒拿答案 客户灵魂拷问速查 &amp; 开聊前 3 分钟打勾单 开会或聊微信被客户突然追问时，按标签一秒过滤——先看绿框里的 一句话大白话结论 和右上角 档位徽章 ，心里立刻有底。 1. 客户高频 7 问（对话式直答） 全部 (7) 门槛与无 K8s...", "u": "faq/"}, {"t": "客户灵魂拷问速查 & 聊前自检 · 1. 客户高频 7 问直答", "s": "1. 客户高频 7 问直答", "u": "faq/#faq-list"}, {"t": "客户灵魂拷问速查 & 聊前自检 · 2. 开聊前 3 分钟必核 4 件事", "s": "2. 开聊前 3 分钟必核 4 件事", "u": "faq/#checklist"}];
+  const modal = document.getElementById('searchModal'), input = document.getElementById('searchInput'), box = document.getElementById('searchResults');
+  const openBtn = document.getElementById('openSearchBtn'), closeBtn = document.getElementById('closeSearchBtn');
+  function render(q) {
+    const kw = (q || '').trim().toLowerCase();
+    const hits = kw ? ITEMS.filter(x => (x.t + ' ' + x.s).toLowerCase().includes(kw)) : ITEMS.slice(0, 10);
+    if (!hits.length) { box.innerHTML = '<div class="sm-empty">没找到，试试搜：独立版、全量、虚推、坏卡、Proxy、MiniMax、1P1D、大EP</div>'; return; }
+    box.innerHTML = hits.map(x => '<a class="sm-item" href="' + PREFIX + x.u + '"><div class="sm-item-t">' + x.t + '</div><div class="sm-item-s">' + x.s + '</div></a>').join('');
+  }
+  function openModal() { modal.classList.add('open'); render(input.value); setTimeout(() => input.focus(), 20); }
+  function closeModal() { modal.classList.remove('open'); }
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  input.addEventListener('input', () => render(input.value));
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openModal(); }
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+
+(function() {
+  const links = Array.from(document.querySelectorAll('.toc-list a'));
+  if (!links.length) return;
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function update() {
+    let cur = targets[0], y = window.scrollY + 120;
+    for (const el of targets) { if (el.offsetTop <= y) cur = el; }
+    links.forEach(a => a.classList.toggle('active', cur && a.getAttribute('href') === '#' + cur.id));
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+function copyChat(btn, mergeLines) {
+  const block = btn.closest('.log-block');
+  const raw = block.getAttribute('data-raw') || block.querySelector('pre').innerText;
+  let out = raw.trim();
+  if (mergeLines) {
+    out = out.split(/\n\s*\n/).map(p => p.split('\n').map(s => s.trim()).join('')).join('\n\n');
+  }
+  navigator.clipboard.writeText(out).then(() => {
+    const old = btn.textContent; btn.textContent = '✓ 已复制';
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+
+function switchTab(group, targetId, btn) {
+  document.querySelectorAll('[data-tab-group="' + group + '"].tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-panel-group="' + group + '"].tab-panel').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const panel = document.getElementById(targetId);
+  if (panel) panel.classList.add('active');
+}
+
+(function activateTabFromHash() {
+  function syncHash() {
+    const id = (window.location.hash || '').slice(1);
+    if (!id) return;
+    const panel = document.getElementById(id);
+    if (panel && panel.classList.contains('tab-panel')) {
+      const grp = panel.getAttribute('data-panel-group');
+      const btn = document.querySelector('[data-tab-group="' + grp + '"][onclick*="' + id + '"]');
+      switchTab(grp, id, btn);
+    }
+  }
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
+})();
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[data-cat]').forEach(el => {
+    el.style.display = (cat === 'all' || el.getAttribute('data-cat') === cat) ? '' : 'none';
+  });
+}
+
+function toggleAllDetails(openState) {
+  document.querySelectorAll('details.bug-card').forEach(d => { if (d.style.display !== 'none') d.open = openState; });
+}
+</script>
+</body>
+</html>
