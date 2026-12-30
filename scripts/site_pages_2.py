@@ -46,7 +46,7 @@ def get_pages_2():
     )
 
     ch07_body = f"""
-    <div class="eyebrow">Chapter 07 · 分轮次微信短句剧本</div>
+    <div class="eyebrow">Chapter 08 · 分轮次微信短句剧本</div>
     <h1>未部署局点：找一线接口人的 5 轮递进聊天法</h1>
     <p class="lead">
       <strong>核心秘诀：绝不在第一条消息里塞满特性！</strong>把原本两百字的大段宣讲拆成 5 次自然对话，每次只有 2~3 句短话（50 字左右），先认门问现状，等对方回一句、你再按他露出的痛点接一句专业钩子。
@@ -171,7 +171,7 @@ def get_pages_2():
     )
 
     ch08_body = f"""
-    <div class="eyebrow">Chapter 08 · 老局点护航与二期增效</div>
+    <div class="eyebrow">Chapter 09 · 老局点护航与二期增效</div>
     <h1>已部署老局点：找一线接口人的 4 轮回访与体检法</h1>
     <p class="lead">
       已部署局点最怕“纯收集台账式回访”。换个姿势：以<strong>“研发主动帮做线上 <code>user_config</code> 参数避坑体检 + 核查高阶增效特性是否真生效”</strong>切入，一线会非常乐意把现场情况交底给你。
@@ -215,7 +215,7 @@ def get_pages_2():
     )
 
     ch09_body = f"""
-    <div class="eyebrow">Chapter 09 · 面客技术交流节奏</div>
+    <div class="eyebrow">Chapter 10 · 面客技术交流节奏</div>
     <h1>直接面对客户：从破冰到半天旁路 POC 的 3 次接触节奏</h1>
     <p class="lead">
       直接上客户交流会时，<strong>最忌讳不管客户痛不痛、上来照着 PPT 念 40 分钟全特性</strong>。按“前 10 分钟三问摸底 → 只讲命中的 1~2 个核心机制 → 推动半天零停机旁路实测”三步走，客户最容易拍板。
@@ -299,7 +299,7 @@ def get_pages_2():
 
     # CH 10: 门槛篇 (qa-architecture/)
     ch10_body = f"""
-    <div class="eyebrow">Chapter 10 · 客户常见疑问（一）</div>
+    <div class="eyebrow">Chapter 14 · 客户常见疑问（一）</div>
     <h1>门槛篇：原生 vLLM + Nginx 够用了为啥要它？无 K8s 怎么上？</h1>
     <p class="lead">客户第一反应往往是“不想多维护一个组件”或“我们底座不让装 K8s 插件”。下面三道必考题帮你用专业架构视角破冰。</p>
     {qa_card("Q-01", "最高频必考", "is-p0",
@@ -326,7 +326,7 @@ def get_pages_2():
 
     # CH 11: 性能篇 (qa-performance/)
     ch11_body = f"""
-    <div class="eyebrow">Chapter 11 · 客户常见疑问（二）</div>
+    <div class="eyebrow">Chapter 15 · 客户常见疑问（二）</div>
     <h1>性能篇：什么场景真能快？单轮短问答有用吗？怎么试？</h1>
     <p class="lead">涉及性能指标时，越客观拆分业务场景、越主动点明资源红线，客户技术负责人越信任你。</p>
     {qa_card("Q-04", "防挖坑必考", "is-p1",
@@ -353,7 +353,7 @@ def get_pages_2():
 
     # CH 12: 稳定篇 (qa-reliability/)
     ch12_body = f"""
-    <div class="eyebrow">Chapter 12 · 客户常见疑问（三）</div>
+    <div class="eyebrow">Chapter 16 · 客户常见疑问（三）</div>
     <h1>稳定篇：多一层会不会变单点？大 EP 坏卡怎么自愈？</h1>
     <p class="lead">生产运维团队最关心“加了 Motor 会不会引入新故障点”以及“多机大集群故障怎么快恢”。</p>
     {qa_card("Q-07", "消除单点顾虑", "is-ok",
@@ -380,7 +380,7 @@ def get_pages_2():
 
     # CH 13: 兼容与运维篇 (qa-ops/)
     ch13_body = f"""
-    <div class="eyebrow">Chapter 13 · 客户常见疑问（四）</div>
+    <div class="eyebrow">Chapter 17 · 客户常见疑问（四）</div>
     <h1>兼容与运维篇：魔改引擎了吗？跟顶层网关冲突吗？慢了怎么查？</h1>
     <p class="lead">打消客户架构团队对“开源社区升级绑定”“内部网关职责打架”以及“PD 分离排障黑盒”的最后三层顾虑。</p>
     {qa_card("Q-10", "社区生态兼容", "is-ok",
@@ -409,7 +409,7 @@ def get_pages_2():
     # CH 14: 开聊前 3 分钟必核 4 件事 (precall-checklist/)
     # =========================================================================
     ch14_body = """
-    <div class="eyebrow">Chapter 14 · 聊前 3 分钟交互核对单</div>
+    <div class="eyebrow">Chapter 18 · 聊前 3 分钟交互核对单</div>
     <h1>每次开聊前 3 分钟必核的 4 件事（点击打勾自检）</h1>
     <p class="lead">
       无论是给一线发第一条微信，还是进客户技术交流会前，花 3 分钟逐条点选核对下面 4 件事（打勾状态保存在本地浏览器，可随时一键重置）。
@@ -438,7 +438,7 @@ def get_pages_2():
         <div>
           <h3 style="margin:0 0 6px;font-size:16px">2. 抛出的专业黑话，脑子里已备好被追问时的“二段式解释”</h3>
           <p style="margin:0;font-size:14px">
-            随时可打开 <a href="../jargon-dictionary/" onclick="event.stopPropagation()">Ch 03 · 专业黑话与追问词典</a>：对技术负责人给<strong>一句话工程定义</strong>，对项目经理/业务方补<strong>一句话直白比喻</strong>。
+            随时可打开 <a href="../jargon-dictionary/" onclick="event.stopPropagation()">Ch 04 · 专业黑话与追问词典</a>：对技术负责人给<strong>一句话工程定义</strong>，对项目经理/业务方补<strong>一句话直白比喻</strong>。
           </p>
         </div>
       </div>

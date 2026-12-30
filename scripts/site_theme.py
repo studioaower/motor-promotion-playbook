@@ -698,29 +698,35 @@ html[data-theme="dark"] .bug-card[open] .bc-chev { color: #191918; }
 NAV_STRUCTURE = [
     ("入门与作战总览", [
         ("01", "", "作战总览与切入决策树", "home"),
+        ("02", "when-to-pitch/", "什么痛点该推 & 双机 A2 分水岭", "home"),
     ]),
     ("一、核心概念与黑话词典", [
-        ("02", "positioning/", "Motor 定位与三档装法", "dict"),
-        ("03", "jargon-dictionary/", "11 组专业黑话与追问拆解", "dict"),
-        ("04", "large-ep/", "大 EP 深度拆解与切入痛点", "dict"),
+        ("03", "positioning/", "Motor 定位与三档装法", "dict"),
+        ("04", "jargon-dictionary/", "11 组专业黑话与追问拆解", "dict"),
+        ("05", "large-ep/", "大 EP 深度拆解与切入痛点", "dict"),
     ]),
     ("二、预期管理与防吹牛红线", [
-        ("05", "anti-hype-premises/", "PPT 跑分真相与零收益禁区", "redline"),
-        ("06", "safe-phrasing/", "挖坑满话 vs 留退路稳妥话", "redline"),
+        ("06", "anti-hype-premises/", "PPT 跑分真相与零收益禁区", "redline"),
+        ("07", "safe-phrasing/", "挖坑满话 vs 留退路稳妥话", "redline"),
     ]),
     ("三、分轮次微信短句剧本", [
-        ("07", "chat-new-site/", "未部署局点：找一线 5 轮聊天", "chat"),
-        ("08", "chat-existing-site/", "已部署老局点：4 轮回访体检", "chat"),
-        ("09", "customer-cadence/", "直接面对客户：3 次接触节奏", "chat"),
+        ("08", "chat-new-site/", "未部署局点：找一线 5 轮聊天", "chat"),
+        ("09", "chat-existing-site/", "已部署老局点：4 轮回访体检", "chat"),
+        ("10", "customer-cadence/", "直接面对客户：3 次接触节奏", "chat"),
     ]),
-    ("四、客户高频拷问应答库", [
-        ("10", "qa-architecture/", "门槛篇：为啥要用 & 无 K8s", "qa"),
-        ("11", "qa-performance/", "性能篇：生效场景 & 旁路试测", "qa"),
-        ("12", "qa-reliability/", "稳定篇：大 EP 快恢 & 无单点", "qa"),
-        ("13", "qa-ops/", "兼容运维篇：引擎解耦 & Trace", "qa"),
+    ("四、典型局点实战拆解（大白话）", [
+        ("11", "proxy-vs-coordinator/", "对比社区 Proxy 与 1 条命令平替", "case"),
+        ("12", "case-minimax-4p4d/", "案例一：8 机 4P4D 跑 MiniMax", "case"),
+        ("13", "case-dsv4-1p1d/", "案例二：双机 1P1D 平替与推全量", "case"),
     ]),
-    ("五、上会前 3 分钟准备单", [
-        ("14", "precall-checklist/", "开聊前 3 分钟必核 4 件事", "check"),
+    ("五、客户高频拷问应答库", [
+        ("14", "qa-architecture/", "门槛篇：为啥要用 & 无 K8s", "qa"),
+        ("15", "qa-performance/", "性能篇：生效场景 & 旁路试测", "qa"),
+        ("16", "qa-reliability/", "稳定篇：大 EP 快恢 & 无单点", "qa"),
+        ("17", "qa-ops/", "兼容运维篇：引擎解耦 & Trace", "qa"),
+    ]),
+    ("六、上会前 3 分钟准备单", [
+        ("18", "precall-checklist/", "开聊前 3 分钟必核 4 件事", "check"),
     ]),
 ]
 
@@ -792,6 +798,7 @@ def render_page_shell(slug: str, title: str, top_tab: str, toc_items: list, body
         ("dict", "jargon-dictionary/", "黑话词典"),
         ("redline", "anti-hype-premises/", "防吹牛红线"),
         ("chat", "chat-new-site/", "分轮次话术"),
+        ("case", "case-dsv4-1p1d/", "实战案例"),
         ("qa", "qa-architecture/", "客户问答"),
         ("check", "precall-checklist/", "聊前自检"),
     ]

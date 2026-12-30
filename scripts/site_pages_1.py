@@ -89,7 +89,7 @@ def get_pages_1():
         <text x="327" y="74" text-anchor="middle" font-size="11.4" fill="#3D3C38">• 怕动存量 → Coordinator 纯 CPU</text>
         <text x="327" y="96" text-anchor="middle" font-size="11.4" fill="#3D3C38">• 物理机无 K8s → Docker Only</text>
         <text x="327" y="118" text-anchor="middle" font-size="11.4" fill="#3D3C38">• 标准 K8s 生产 → K8s 全托管</text>
-        <text x="327" y="141" text-anchor="middle" font-size="11" font-weight="600" fill="#C96442">见 Ch 07 · 5 轮递进聊天剧本</text>
+        <text x="327" y="141" text-anchor="middle" font-size="11" font-weight="600" fill="#C96442">见 Ch 08 · 5 轮递进聊天剧本</text>
 
         <!-- Branch Bottom: Installed -->
         <rect x="218" y="184" width="218" height="132" rx="12" fill="url(#g-sage)" stroke="#2F6F55" stroke-width="1.3" filter="url(#ds1)"/>
@@ -97,7 +97,7 @@ def get_pages_1():
         <text x="327" y="234" text-anchor="middle" font-size="11.4" fill="#3D3C38">• 主动送 user_config 参数避坑体检</text>
         <text x="327" y="256" text-anchor="middle" font-size="11.4" fill="#3D3C38">• 核查 KV 亲和 / 池化是否真生效</text>
         <text x="327" y="278" text-anchor="middle" font-size="11.4" fill="#3D3C38">• 补齐虚推快恢与 P/D 全链路 Trace</text>
-        <text x="327" y="301" text-anchor="middle" font-size="11" font-weight="600" fill="#246A49">见 Ch 08 · 4 轮回访增效剧本</text>
+        <text x="327" y="301" text-anchor="middle" font-size="11" font-weight="600" fill="#246A49">见 Ch 09 · 4 轮回访增效剧本</text>
 
         <!-- Right Targets: 3 Hooks -->
         <rect x="494" y="20" width="268" height="88" rx="12" fill="#FFFFFF" stroke="#D5CFC2" stroke-width="1.2" filter="url(#ds1)"/>
@@ -125,11 +125,38 @@ def get_pages_1():
       <figcaption><strong>图 1 · 局点切入与预期管理闭环：</strong>先分清未部署与已部署走不同聊天节奏，每次只挑最痛的 1 个技术钩子切入，最终收口到零停机的旁路真机回放验证。</figcaption>
     </figure>
 
-    <h2 id="quick-cards">2. 四大核心作战模块直达</h2>
+    <h2 id="quick-cards">2. 六大核心作战模块直达</h2>
     <div class="card-grid">
+      <a class="doc-card" href="./when-to-pitch/">
+        <div>
+          <div class="dc-kicker">痛点甄别 · 拒绝盲目硬推 (Ch 02)</div>
+          <div class="dc-title">什么痛点闭眼推？两台 A2 有必要上吗？</div>
+          <p class="dc-desc">辨析“单机极限裸 <code>tok/s</code>”与“达标有效吞吐（Goodput）”，拆解 5 大买单痛点信号、两台 A2 三种切法分水岭及双机 <code>1P1D</code> 摸底三问。</p>
+        </div>
+        <span class="dc-foot">查看局点甄别标准 →</span>
+      </a>
+
+      <a class="doc-card" href="./proxy-vs-coordinator/">
+        <div>
+          <div class="dc-kicker">平替利器 · 零改造进门 (Ch 11)</div>
+          <div class="dc-title">对比社区自带 Proxy 脚本 &amp; 1 条命令原位平替</div>
+          <p class="dc-desc">4 个纯大白话直白好处 + 源码级 5 维实话对比表，附 <code>python3 -m motor.coord</code> 原位替换命令与纯 CPU 容器零污染挂载做法。</p>
+        </div>
+        <span class="dc-foot">查看 1 条命令平替 →</span>
+      </a>
+
+      <a class="doc-card" href="./case-dsv4-1p1d/">
+        <div>
+          <div class="dc-kicker">实战案例拆解 · 8 机与双机对手盘 (Ch 12–13)</div>
+          <div class="dc-title">8 机 4P4D MiniMax &amp; 双机裸 Docker DSV4 全案</div>
+          <p class="dc-desc">涵盖 <code>MiniMax-M2.5-w8a8</code> 参数/EP 拆解与零基础介绍，以及双机 <code>1P1D</code> 坏 1 张卡两层兜底真相与两步走推全量纯 Docker 模式话术。</p>
+        </div>
+        <span class="dc-foot">进入真实案例全案 →</span>
+      </a>
+
       <a class="doc-card" href="./jargon-dictionary/">
         <div>
-          <div class="dc-kicker">模块一 · 立住原厂研发专家感 (Ch 02–04)</div>
+          <div class="dc-kicker">专业气场 · 立住原厂研发专家感 (Ch 03–05)</div>
           <div class="dc-title">11 组专业黑话与客户追问二段式解释</div>
           <p class="dc-desc">涵盖 <code>PD 分离</code>、<code>KV 亲和</code>、<code>动态分桶</code>、<code>大 EP</code>、<code>虚推探活</code>、<code>断点续推</code>——给出开口原话 + 工程定义 + 一句话直白比喻。</p>
         </div>
@@ -138,7 +165,7 @@ def get_pages_1():
 
       <a class="doc-card" href="./anti-hype-premises/">
         <div>
-          <div class="dc-kicker">模块二 · 拒绝乱许诺翻车 (Ch 05–06)</div>
+          <div class="dc-kicker">预期管理 · 拒绝乱许诺翻车 (Ch 06–07)</div>
           <div class="dc-title">PPT 跑分真相、零收益禁区与避坑对照</div>
           <p class="dc-desc">拆解为什么实验室 30% 提速在单轮短请求或单实例真机上复现不出来，提供 5 组“挖坑吹牛满话 vs 留退路稳妥说法”红绿对照卡。</p>
         </div>
@@ -147,55 +174,50 @@ def get_pages_1():
 
       <a class="doc-card" href="./chat-new-site/">
         <div>
-          <div class="dc-kicker">模块三 · 像真人聊微信一样推进 (Ch 07–09)</div>
-          <div class="dc-title">分 4~5 轮短句沟通剧本（含追问接话锦囊）</div>
-          <p class="dc-desc">彻底拆碎长篇大论，覆盖“未部署找一线 5 轮”“老局点回访 4 轮”“直接面客 3 次节奏”，每条消息支持一键连贯复制发微信。</p>
+          <div class="dc-kicker">微信话术与答疑 · 像真人聊天推进 (Ch 08–10, 14–18)</div>
+          <div class="dc-title">分 4~5 轮短句沟通剧本 &amp; 客户必考 12 问</div>
+          <p class="dc-desc">彻底拆碎长篇大论，覆盖“未部署找一线 5 轮”“老局点回访 4 轮”“面客 3 次节奏”与四册必考题库，支持一键连贯复制发微信。</p>
         </div>
         <span class="dc-foot">复制分轮次话术 →</span>
       </a>
-
-      <a class="doc-card" href="./qa-architecture/">
-        <div>
-          <div class="dc-kicker">模块四 · 上会答疑不慌 (Ch 10–14)</div>
-          <div class="dc-title">客户高频 12 问应答库 &amp; 聊前 3 分钟自检</div>
-          <p class="dc-desc">按“架构门槛、性能验证、大 EP 高可用、兼容可观测”四册拆分，每题均按【专业回答 → 通俗补刀 → 预期兜底】三层结构组织。</p>
-        </div>
-        <span class="dc-foot">浏览必考题库 →</span>
-      </a>
     </div>
 
-    <h2 id="chapter-map">3. 全手册 14 章完整目录一览</h2>
+    <h2 id="chapter-map">3. 全手册 18 章完整目录一览</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr><th>章节</th><th>主题模块</th><th>定位标签</th><th>解决的实战问题</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="./positioning/"><strong>Ch 02 · Motor 定位与三档装法</strong></a></td><td>一、概念与黑话</td><td><span class="status"><span class="dot dot-blue"></span>基础必读</span></td><td>1 分钟讲清 Motor 和原生 <code>vLLM</code> 的关系，以及轻/中/重三档部署边界。</td></tr>
-          <tr><td><a href="./jargon-dictionary/"><strong>Ch 03 · 11 组专业黑话与追问拆解</strong></a></td><td>一、概念与黑话</td><td><span class="status"><span class="dot dot-purple"></span>高频速查</span></td><td>先抛黑话显得专业，客户一问立刻用“工程定义 + 通俗拆解”接住。</td></tr>
-          <tr><td><a href="./large-ep/"><strong>Ch 04 · 大 EP 深度拆解与切入痛点</strong></a></td><td>一、概念与黑话</td><td><span class="status"><span class="dot dot-blue"></span>打单利器</span></td><td>讲透 671B / 235B 为什么要上多机大 EP，以及大 EP 三大生产脆弱点。</td></tr>
-          <tr><td><a href="./anti-hype-premises/"><strong>Ch 05 · 真机生效前提与零收益禁区</strong></a></td><td>二、防吹牛红线</td><td><span class="status"><span class="dot dot-amber"></span>防翻车核心</span></td><td>摸清实验室跑分背景、4 类复现失败根因与各特性的零收益禁区。</td></tr>
-          <tr><td><a href="./safe-phrasing/"><strong>Ch 06 · 挖坑满话 vs 留退路稳妥话</strong></a></td><td>二、防吹牛红线</td><td><span class="status"><span class="dot dot-red"></span>开口前必看</span></td><td>5 组红绿正反话术对照，把死数字承诺换成稳健的原厂工程表达。</td></tr>
-          <tr><td><a href="./chat-new-site/"><strong>Ch 07 · 未部署局点：找一线 5 轮聊天</strong></a></td><td>三、分轮次剧本</td><td><span class="status"><span class="dot dot-green"></span>可直接复制</span></td><td>从认门破冰、按痛点三选一抛钩子到锁小动作的 5 轮短消息。</td></tr>
-          <tr><td><a href="./chat-existing-site/"><strong>Ch 08 · 已部署老局点：4 轮回访体检</strong></a></td><td>三、分轮次剧本</td><td><span class="status"><span class="dot dot-green"></span>可直接复制</span></td><td>以赠送 <code>user_config</code> 参数避坑体检切入，自然摸清线上体验与二期诉求。</td></tr>
-          <tr><td><a href="./customer-cadence/"><strong>Ch 09 · 直接面对客户：3 次接触节奏</strong></a></td><td>三、分轮次剧本</td><td><span class="status"><span class="dot dot-green"></span>上会指南</span></td><td>前 10 分钟三问摸底 → 只讲命中的 1~2 个机制 → 推半天旁路回放 POC。</td></tr>
-          <tr><td><a href="./qa-architecture/"><strong>Ch 10–13 · 客户常见疑问四册题库</strong></a></td><td>四、客户问答库</td><td><span class="status"><span class="dot dot-purple"></span>全场景答疑</span></td><td>覆盖 Nginx 对比、无 K8s、单轮收益、池化红线、大 EP 快恢、HPA 与 Trace。</td></tr>
-          <tr><td><a href="./precall-checklist/"><strong>Ch 14 · 开聊前 3 分钟摸底核对单</strong></a></td><td>五、准备清单</td><td><span class="status"><span class="dot dot-blue"></span>交互打勾</span></td><td>每次发消息或进会前 3 分钟打勾自检 4 件事。</td></tr>
+          <tr><td><a href="./when-to-pitch/"><strong>Ch 02 · 什么痛点该推 &amp; 双机 A2 分水岭</strong></a></td><td>入门与甄别</td><td><span class="status"><span class="dot dot-red"></span>打单先看</span></td><td>分清裸算力 <code>tok/s</code> 与达标有效吞吐，掌握 5 大痛点信号与双机 <code>1P1D</code> 摸底三问。</td></tr>
+          <tr><td><a href="./positioning/"><strong>Ch 03 · Motor 定位与三档装法</strong></a></td><td>一、概念与黑话</td><td><span class="status"><span class="dot dot-blue"></span>基础必读</span></td><td>1 分钟讲清 Motor 和原生 <code>vLLM</code> 的关系，以及轻/中/重三档部署边界。</td></tr>
+          <tr><td><a href="./jargon-dictionary/"><strong>Ch 04 · 11 组专业黑话与追问拆解</strong></a></td><td>一、概念与黑话</td><td><span class="status"><span class="dot dot-purple"></span>高频速查</span></td><td>先抛黑话显得专业，客户一问立刻用“工程定义 + 通俗拆解”接住。</td></tr>
+          <tr><td><a href="./large-ep/"><strong>Ch 05 · 大 EP 深度拆解与切入痛点</strong></a></td><td>一、概念与黑话</td><td><span class="status"><span class="dot dot-blue"></span>打单利器</span></td><td>讲透 671B / 235B 为什么要上多机大 EP，以及大 EP 三大生产脆弱点。</td></tr>
+          <tr><td><a href="./anti-hype-premises/"><strong>Ch 06 · 真机生效前提与零收益禁区</strong></a></td><td>二、防吹牛红线</td><td><span class="status"><span class="dot dot-amber"></span>防翻车核心</span></td><td>摸清实验室跑分背景、4 类复现失败根因与各特性的零收益禁区。</td></tr>
+          <tr><td><a href="./safe-phrasing/"><strong>Ch 07 · 挖坑满话 vs 留退路稳妥话</strong></a></td><td>二、防吹牛红线</td><td><span class="status"><span class="dot dot-red"></span>开口前必看</span></td><td>5 组红绿正反话术对照，把死数字承诺换成稳健的原厂工程表达。</td></tr>
+          <tr><td><a href="./chat-new-site/"><strong>Ch 08 · 未部署局点：找一线 5 轮聊天</strong></a></td><td>三、分轮次剧本</td><td><span class="status"><span class="dot dot-green"></span>可直接复制</span></td><td>从认门破冰、按痛点三选一抛钩子到锁小动作的 5 轮短消息。</td></tr>
+          <tr><td><a href="./chat-existing-site/"><strong>Ch 09 · 已部署老局点：4 轮回访体检</strong></a></td><td>三、分轮次剧本</td><td><span class="status"><span class="dot dot-green"></span>可直接复制</span></td><td>以赠送 <code>user_config</code> 参数避坑体检切入，自然摸清线上体验与二期诉求。</td></tr>
+          <tr><td><a href="./customer-cadence/"><strong>Ch 10 · 直接面对客户：3 次接触节奏</strong></a></td><td>三、分轮次剧本</td><td><span class="status"><span class="dot dot-green"></span>上会指南</span></td><td>前 10 分钟三问摸底 → 只讲命中的 1~2 个机制 → 推半天旁路回放 POC。</td></tr>
+          <tr><td><a href="./proxy-vs-coordinator/"><strong>Ch 11 · 对比社区 Proxy 与 1 条命令平替</strong></a></td><td>四、实战案例</td><td><span class="status"><span class="dot dot-green"></span>零改造替换</span></td><td>大白话 4 大好处 + 源码级 5 维对比 + <code>python3 -m motor.coord</code> 原位替换命令。</td></tr>
+          <tr><td><a href="./case-minimax-4p4d/"><strong>Ch 12 · 案例一：8 机 4P4D 跑 MiniMax</strong></a></td><td>四、实战案例</td><td><span class="status"><span class="dot dot-blue"></span>黄金大局点</span></td><td><code>MiniMax-M2.5-w8a8</code> 229B MoE 参数/EP 拆解、5 大痛点与零基础两版极简介绍。</td></tr>
+          <tr><td><a href="./case-dsv4-1p1d/"><strong>Ch 13 · 案例二：双机 1P1D 平替与推全量</strong></a></td><td>四、实战案例</td><td><span class="status"><span class="dot dot-amber"></span>裸 Docker 攻坚</span></td><td>避开 3 个推销雷区、坏 1 张卡两层兜底源码真相、两步走推免 K8s 纯 Docker 全量版。</td></tr>
+          <tr><td><a href="./qa-architecture/"><strong>Ch 14–17 · 客户常见疑问四册题库</strong></a></td><td>五、客户问答库</td><td><span class="status"><span class="dot dot-purple"></span>全场景答疑</span></td><td>覆盖 Nginx 对比、无 K8s、单轮收益、池化红线、大 EP 快恢、HPA 与 Trace。</td></tr>
+          <tr><td><a href="./precall-checklist/"><strong>Ch 18 · 开聊前 3 分钟摸底核对单</strong></a></td><td>六、准备清单</td><td><span class="status"><span class="dot dot-blue"></span>交互打勾</span></td><td>每次发消息或进会前 3 分钟打勾自检 4 件事。</td></tr>
         </tbody>
       </table>
     </div>
     """
     pages.append(("", "作战总览与切入决策树", "home", [
         ("decision-tree", "1. 局点画像与切入路线图"),
-        ("quick-cards", "2. 四大作战模块直达"),
-        ("chapter-map", "3. 全手册 14 章目录一览"),
+        ("quick-cards", "2. 六大作战模块直达"),
+        ("chapter-map", "3. 全手册 18 章目录一览"),
     ], ch01_body))
 
     # =========================================================================
     # CH 02: Motor 核心定位与三档装法 (positioning/)
     # =========================================================================
     ch02_body = f"""
-    <div class="eyebrow">Chapter 02 · 核心概念与三档装法</div>
+    <div class="eyebrow">Chapter 03 · 核心概念与三档装法</div>
     <h1>Motor 核心定位与三档解耦部署模式</h1>
     <p class="lead">
       很多一线和客户一听“推广新组件”就抵触，往往是因为误以为 Motor 要替换他们现有的推理引擎，或者必须重装整套 K8s + MindCluster。先把<strong>“不换引擎做调度管控”</strong>和<strong>“轻、中、重三档按需接入”</strong>讲明白，阻力当场消掉一大半。
@@ -378,7 +400,7 @@ def get_pages_1():
         """)
 
     ch03_body = f"""
-    <div class="eyebrow">Chapter 03 · 专业气场与降维解释</div>
+    <div class="eyebrow">Chapter 04 · 专业气场与降维解释</div>
     <h1>11 组专业黑话立气场 &amp; 客户追问二段式解释词典</h1>
     <p class="lead">
       跟一线或客户交流，一上来全讲大白话会显得不够原厂专业，全飙内部缩写又容易把客户聊懵。最稳的打法是：<strong>第一句自然抛出精准专业词立住专家气场；对方如果点头就直接同频深聊，对方一旦追问“这个具体是啥意思”，立刻掏出【工程定义 + 直白比喻】二段式接住。</strong>
@@ -413,7 +435,7 @@ def get_pages_1():
         "Motor 针对大 EP 专门做了入口长短请求分桶防慢请求拖垮全组，底层配了空闲虚推抓假活、Engine 原地重拉和断点 Token 续推。客户如果正在测多机大 EP，我们可以带现成典型配置配合你们一起看下高可用方案。"
     )
     ch04_body = f"""
-    <div class="eyebrow">Chapter 04 · MoE 超大模型黄金切入点</div>
+    <div class="eyebrow">Chapter 05 · MoE 超大模型黄金切入点</div>
     <h1>“大 EP”深度拆解：为什么客户一上大 EP 就离不开 Motor？</h1>
     <p class="lead">
       在推广 DeepSeek-V3 / R1（671B）、DeepSeek-V4、Qwen3-235B-A22B 等主流 <strong>MoE（混合专家）超大模型</strong>时，<code>大 EP</code> 是出现频率最高的技术词。吃透它的原理和生产脆弱点，你就能瞬间抓住大集群客户最痛的命门。
@@ -509,7 +531,7 @@ def get_pages_1():
     # CH 05: PPT 跑分真相与零收益禁区 (anti-hype-premises/)
     # =========================================================================
     ch05_body = f"""
-    <div class="eyebrow">Chapter 05 · 预期管理与真机红线</div>
+    <div class="eyebrow">Chapter 06 · 预期管理与真机红线</div>
     <h1>PPT 跑分真相：各特性真机生效前提与“零收益”禁区</h1>
     <p class="lead">
       你之前担心的“吹出去的收益在客户真机上完全复现不出来怎么办”是最核心的实战风险。内部宣讲 PPT 里的百分比（如 <code>TTFT 降 28%</code>、<code>混跑降 34%</code>、<code>MTTR &lt; 2 分钟</code>）全部是在<strong>特定实验室数据集 + 特定分支配置</strong>下测出的上限案例，绝不是随便装到哪台机器都能保底拿到的普适数字。
@@ -644,7 +666,7 @@ def get_pages_1():
         """)
 
     ch06_body = f"""
-    <div class="eyebrow">Chapter 06 · 话术红绿灯对照</div>
+    <div class="eyebrow">Chapter 07 · 话术红绿灯对照</div>
     <h1>避坑话术对照表：“挖坑满话” vs “留退路稳妥话”</h1>
     <p class="lead">
       同样一个特性，换一种措辞就能从“给自己埋雷的销售吹牛”变成“让人信服的原厂技术专家建议”。发消息或开会前扫一眼下面 5 组高频红绿灯对照。

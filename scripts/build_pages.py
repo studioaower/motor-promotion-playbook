@@ -6,6 +6,7 @@ import shutil
 from site_theme import render_page_shell
 from site_pages_1 import get_pages_1
 from site_pages_2 import get_pages_2
+from site_pages_cases import get_pages_cases
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, ".dist_gh_pages")
@@ -16,7 +17,7 @@ def build():
         shutil.rmtree(DIST)
     os.makedirs(DIST, exist_ok=True)
 
-    all_pages = get_pages_1() + get_pages_2()
+    all_pages = get_pages_1() + get_pages_2() + get_pages_cases()
 
     # Build rich search index across all 14 pages & sub-headings
     search_index = []
